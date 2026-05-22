@@ -1,0 +1,4 @@
+NEMATRON_END_POINT=http://10.10.112.24:31684/nemotron12b/v1/chat/completions
+GEMMA_END_POINT=http://10.10.112.24:31684/gemma/v1/chat/completions
+QWEN_END_POINT=http://10.10.112.24:31684/qwen/v1/chat/completions
+TARGET_MODEL_PROVIDER=gemma

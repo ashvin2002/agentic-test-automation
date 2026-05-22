@@ -1,0 +1,36 @@
+import org.assertj.swing.fixture.AbstractContainerFixture;
+import org.assertj.swing.fixture.JLabelFixture;
+import org.assertj.swing.fixture.JButtonFixture;
+import org.assertj.swing.fixture.JTextFieldFixture;
+
+public class LeaveRequestPage {
+
+    private final AbstractContainerFixture<javax.swing.JPanel> panel;
+
+    private static final String SUBJECT_FIELD = "Demande de congé";
+    private static final String MESSAGE_FIELD = "Message content";
+    private static final String SEND_BUTTON = "Envoyer";
+    private static final String CANCEL_BUTTON = "Annuler";
+
+    public LeaveRequestPage(AbstractContainerFixture<javax.swing.JPanel> panel) {
+        this.panel = panel;
+    }
+
+    public LeaveRequestPage enterSubject(String subject) {
+        panel.textBox(SUBJECT_FIELD).enterText(subject);
+        return this;
+    }
+
+    public LeaveRequestPage enterMessage(String message) {
+        panel.textBox(MESSAGE_FIELD).enterText(message);
+        return this;
+    }
+
+    public void sendRequest() {
+        panel.button(SEND_BUTTON).click();
+    }
+
+    public void cancelRequest() {
+        panel.button(CANCEL_BUTTON).click();
+    }
+}

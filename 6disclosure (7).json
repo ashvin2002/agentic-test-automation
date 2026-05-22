@@ -1,0 +1,32 @@
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+public class LeaveRequestPageSteps {
+
+    private final LeaveRequestPage leaveRequestPage;
+
+    public LeaveRequestPageSteps(LeaveRequestPage leaveRequestPage) {
+        this.leaveRequestPage = leaveRequestPage;
+    }
+
+    @Given("the user enters {string} as the leave request subject")
+    public void theUserEntersAsTheLeaveRequestSubject(String subject) {
+        leaveRequestPage.enterSubject(subject);
+    }
+
+    @Given("the user enters {string} as the leave request message")
+    public void theUserEntersAsTheLeaveRequestMessage(String message) {
+        leaveRequestPage.enterMessage(message);
+    }
+
+    @When("the user sends the leave request")
+    public void theUserSendsTheLeaveRequest() {
+        leaveRequestPage.sendRequest();
+    }
+
+    @When("the user cancels the leave request")
+    public void theUserCancelsTheLeaveRequest() {
+        leaveRequestPage.cancelRequest();
+    }
+}

@@ -1,0 +1,40 @@
+public class AdultResidentEnrolmentSteps {
+
+    private final AdultResidentEnrolmentPage page;
+
+    public AdultResidentEnrolmentSteps(AdultResidentEnrolmentPage page) {
+        this.page = page;
+    }
+
+    public void enterResidentName(String name) {
+        page.enterResidentName(name);
+    }
+
+    public void selectGender(String gender) {
+        page.selectGender(gender);
+    }
+
+    public void confirmGender(String gender) {
+        page.confirmGender(gender);
+    }
+
+    public void enterAgeOrDateOfBirth(String dob) {
+        page.enterAgeOrDateOfBirth(dob);
+    }
+
+    public void confirmAgeOrDateOfBirth(String dob) {
+        page.confirmAgeOrDateOfBirth(dob);
+    }
+
+    public void overrideCapitalization() {
+        page.overrideCapitalization();
+    }
+
+    public void enterAppointmentId(String appointmentId) {
+        page.enterAppointmentId(appointmentId);
+    }
+
+    public void submitBasicDetails() {
+        page.submitBasicDetails();
+    }
+}

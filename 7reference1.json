@@ -1,0 +1,48 @@
+import org.assertj.swing.core.AbstractContainerFixture;
+import org.assertj.swing.fixture.JButtonFixture;
+import org.assertj.swing.fixture.JCheckBoxFixture;
+import org.assertj.swing.fixture.JTextFieldFixture;
+
+public class LoginPage extends AbstractContainerFixture<LoginPage> {
+
+    private static final String USERNAME_FIELD = "Enter Username";
+    private static final String PASSWORD_FIELD = "Enter Password";
+    private static final String REMEMBER_ME_CHECKBOX = "Remember Me";
+    private static final String LOGIN_BUTTON = "Login";
+    private static final String FORGOT_PASSWORD_BUTTON = "Forgot Password?";
+
+    public LoginPage(AbstractContainerFixture<?> parent) {
+        super(parent);
+    }
+
+    public LoginPage enterCredentials(String username, String password) {
+        textField(USERNAME_FIELD).enterText(username);
+        textField(PASSWORD_FIELD).enterText(password);
+        return this;
+    }
+
+    public LoginPage selectRememberMe() {
+        checkBox(REMEMBER_ME_CHECKBOX).check();
+        return this;
+    }
+
+    public void submitLogin() {
+        button(LOGIN_BUTTON).click();
+    }
+
+    public void requestPasswordRecovery() {
+        button(FORGOT_PASSWORD_BUTTON).click();
+    }
+
+    private JTextFieldFixture textField(String name) {
+        return fixture(JTextFieldFixture.class, name);
+    }
+
+    private JCheckBoxFixture checkBox(String name) {
+        return fixture(JCheckBoxFixture.class, name);
+    }
+
+    private JButtonFixture button(String name) {
+        return fixture(JButtonFixture.class, name);
+    }
+}

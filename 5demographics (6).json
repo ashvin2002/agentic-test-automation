@@ -1,0 +1,53 @@
+public class AadhaarServicesPageSteps {
+
+    private final AadhaarServicesPage aadhaarServicesPage;
+
+    public AadhaarServicesPageSteps(AadhaarServicesPage aadhaarServicesPage) {
+        this.aadhaarServicesPage = aadhaarServicesPage;
+    }
+
+    @Given("I am on the Aadhaar services page")
+    public void iAmOnTheAadhaarServicesPage() {
+        // No action needed as the page is initialized via dependency injection
+    }
+
+    @When("I select the appointments scheduling option")
+    public void selectAppointmentScheduling() {
+        aadhaarServicesPage.accessAppointmentScheduling();
+    }
+
+    @When("I initiate resident enrollment")
+    public void initiateResidentEnrollment() {
+        aadhaarServicesPage.initiateResidentEnrollment();
+    }
+
+    @When("I proceed with adult enrollment")
+    public void proceedWithAdultEnrollment() {
+        aadhaarServicesPage.proceedWithAdultEnrollment();
+    }
+
+    @When("I proceed with child enrollment for young children")
+    public void proceedWithChildEnrollmentYoung() {
+        aadhaarServicesPage.proceedWithChildEnrolmentYoung();
+    }
+
+    @When("I proceed with child enrollment for older children")
+    public void proceedWithChildEnrollmentOlder() {
+        aadhaarServicesPage.proceedWithChildEnrolmentOlder();
+    }
+
+    @When("I update existing Aadhaar information")
+    public void updateExistingAadhaarInformation() {
+        aadhaarServicesPage.updateExistingAadhaarInformation();
+    }
+
+    @When("I verify proof of authenticity")
+    public void verifyProofOfAuthenticity() {
+        aadhaarServicesPage.verifyProofOfAuthenticity();
+    }
+
+    @When("I proceed to the next step")
+    public void proceedToNextStep() {
+        aadhaarServicesPage.proceedToNextStep();
+    }
+}

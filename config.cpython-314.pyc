@@ -1,0 +1,139 @@
+{
+  "pageTitle": "Desktop Application Page",
+  "sections": [
+    {
+      "sectionName": "Top Navigation/Header",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Dashboard",
+          "state": "enabled",
+          "position": "top-left"
+        },
+        {
+          "type": "Label",
+          "label": "User Profile",
+          "state": "enabled",
+          "position": "top-right"
+        }
+      ]
+    },
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Section Header",
+          "label": "User Information",
+          "state": "enabled",
+          "position": "top-left of section"
+        },
+        {
+          "type": "Label",
+          "label": "First Name:",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "John",
+          "state": "enabled",
+          "position": "center"
+        },
+        {
+          "type": "Label",
+          "label": "Last Name:",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Doe",
+          "state": "enabled",
+          "position": "center"
+        },
+        {
+          "type": "Label",
+          "label": "Email:",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "john.doe@example.com",
+          "state": "enabled",
+          "position": "center"
+        },
+        {
+          "type": "Label",
+          "label": "Role:",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "ComboBox",
+          "label": "Administrator",
+          "state": "enabled",
+          "position": "center"
+        }
+      ]
+    },
+    {
+      "sectionName": "Preferences",
+      "components": [
+        {
+          "type": "Section Header",
+          "label": "Preferences",
+          "state": "enabled",
+          "position": "top-left of section"
+        },
+        {
+          "type": "Checkbox",
+          "label": "Receive Notifications",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Checkbox",
+          "label": "Dark Mode",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "RadioButton",
+          "label": "English",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "RadioButton",
+          "label": "Spanish",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "RadioButton",
+          "label": "French",
+          "state": "enabled",
+          "position": "left"
+        }
+      ]
+    },
+    {
+      "sectionName": "Actions",
+      "components": [
+        {
+          "type": "Button",
+          "label": "Save Changes",
+          "state": "enabled",
+          "position": "bottom-left"
+        },
+        {
+          "type": "Button",
+          "label": "Cancel",
+          "state": "enabled",
+          "position": "bottom-right"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+public class AadhaarServicesPage extends AbstractContainerFixture {
+
+    public static final String APPOINTMENTS = "Appointments";
+    public static final String RESIDENT_ENROLMENT = "Resident Enrolment";
+    public static final String ADULT_ENROLMENT = "Adult Enrolment (18 Years and above)";
+    public static final String CHILD_ENROLMENT_YOUNG = "Child Enrolment (Below 5 years)";
+    public static final String CHILD_ENROLMENT_OLDER = "Child Enrolment (5 year and below 18 years)";
+    public static final String UPDATE_AADHAAR = "Update Aadhaar";
+    public static final String VERIFY_PAC = "Verify PAC";
+    public static final String NEXT = "Next";
+
+    public AppointmentsPage accessAppointmentScheduling() {
+        click(UI.LOCATORS.get(APPOINTMENTS));
+        return new AppointmentsPage();
+    }
+
+    public ResidentEnrolmentPage initiateResidentEnrollment() {
+        click(UI.LOCATORS.get(RESIDENT_ENROLMENT));
+        return new ResidentEnrolmentPage();
+    }
+
+    public AdultEnrolmentPage proceedWithAdultEnrollment() {
+        click(UI.LOCATORS.get(ADULT_ENROLMENT));
+        return new AdultEnrolmentPage();
+    }
+
+    public ChildEnrolmentPage proceedWithChildEnrolmentYoung() {
+        click(UI.LOCATORS.get(CHILD_ENROLMENT_YOUNG));
+        return new ChildEnrolmentPage();
+    }
+
+    public ChildEnrolmentPage proceedWithChildEnrolmentOlder() {
+        click(UI.LOCATORS.get(CHILD_ENROLMENT_OLDER));
+        return new ChildEnrolmentPage();
+    }
+
+    public UpdateAadhaarPage updateExistingAadhaarInformation() {
+        click(UI.LOCATORS.get(UPDATE_AADHAAR));
+        return new UpdateAadhaarPage();
+    }
+
+    public PacVerificationPage verifyProofOfAuthenticity() {
+        click(UI.LOCATORS.get(VERIFY_PAC));
+        return new PacVerificationPage();
+    }
+
+    public NextStepPage proceedToNextStep() {
+        click(UI.LOCATORS.get(NEXT));
+        return new NextStepPage();
+    }
+}

@@ -1,0 +1,55 @@
+import org.assertj.swing.fixture.AbstractContainerFixture;
+import org.assertj.swing.fixture.JLabelFixture;
+import org.assertj.swing.fixture.JTextFieldFixture;
+import org.assertj.swing.fixture.JComboBoxFixture;
+import org.assertj.swing.fixture.JCheckBoxFixture;
+import org.assertj.swing.fixture.JButtonFixture;
+
+public class SettingsPage {
+
+    private final AbstractContainerFixture<javax.swing.JPanel> panel;
+
+    private static final String USERNAME_FIELD = "Username";
+    private static final String EMAIL_FIELD = "Email Address";
+    private static final String LANGUAGE_COMBO = "Language";
+    private static final String NOTIFICATIONS_CHECKBOX = "Enable Notifications";
+    private static final String AUTO_UPDATE_CHECKBOX = "Auto-update Application";
+    private static final String LIGHT_MODE_RADIO = "Light Mode";
+    private static final String DARK_MODE_RADIO = "Dark Mode";
+    private static final String SAVE_BUTTON = "Save Changes";
+    private static final String CANCEL_BUTTON = "Cancel";
+
+    public SettingsPage(AbstractContainerFixture<javax.swing.JPanel> panel) {
+        this.panel = panel;
+    }
+
+    public SettingsPage enterAccountDetails(String username, String email) {
+        panel.textBox(USERNAME_FIELD).setText(username);
+        panel.textBox(EMAIL_FIELD).setText(email);
+        return this;
+    }
+
+    public SettingsPage selectPreferredLanguage(String language) {
+        panel.comboBox(LANGUAGE_COMBO).setSelectedItem(language);
+        return this;
+    }
+
+    public SettingsPage configureNotificationsAndUpdates(boolean enableNotifications, boolean autoUpdate) {
+        panel.checkCheckBox(NOTIFICATIONS_CHECKBOX, enableNotifications);
+        panel.checkCheckBox(AUTO_UPDATE_CHECKBOX, autoUpdate);
+        return this;
+    }
+
+    public SettingsPage selectVisualTheme(String theme) {
+        panel.checkRadioButton(theme);
+        return this;
+    }
+
+    public void confirmSettingsChanges() {
+        panel.button(SAVE_BUTTON).click();
+    }
+
+    public void discardChanges() {
+        panel.button(CANCEL_BUTTON).click();
+    }
+}

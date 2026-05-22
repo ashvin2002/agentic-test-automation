@@ -1,0 +1,28 @@
+{
+  "pageTitle": "Application Page",
+  "sections": [
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Application Page",
+          "state": "enabled",
+          "position": "top-left"
+        },
+        {
+          "type": "TextField",
+          "label": "Input Field",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Button",
+          "label": "Submit",
+          "state": "enabled",
+          "position": "bottom-right"
+        }
+      ]
+    }
+  ]
+}

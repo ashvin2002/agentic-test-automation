@@ -1,0 +1,64 @@
+{
+  "pageTitle": "Application Page",
+  "sections": [
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Application Page",
+          "state": "enabled",
+          "position": "top-center"
+        },
+        {
+          "type": "TextField",
+          "label": "First Name",
+          "state": "enabled",
+          "position": "middle-left"
+        },
+        {
+          "type": "TextField",
+          "label": "Last Name",
+          "state": "enabled",
+          "position": "middle-center"
+        },
+        {
+          "type": "TextField",
+          "label": "Email",
+          "state": "enabled",
+          "position": "middle-right"
+        },
+        {
+          "type": "ComboBox",
+          "label": "Country",
+          "state": "enabled",
+          "position": "bottom-left"
+        },
+        {
+          "type": "RadioButton",
+          "label": "Male",
+          "state": "enabled",
+          "position": "bottom-center"
+        },
+        {
+          "type": "RadioButton",
+          "label": "Female",
+          "state": "enabled",
+          "position": "bottom-center"
+        },
+        {
+          "type": "Checkbox",
+          "label": "I agree to the Terms and Conditions",
+          "state": "enabled",
+          "position": "bottom-left"
+        },
+        {
+          "type": "Button",
+          "label": "Submit",
+          "state": "enabled",
+          "position": "bottom-right"
+        }
+      ]
+    }
+  ]
+}

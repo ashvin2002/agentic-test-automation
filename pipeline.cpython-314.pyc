@@ -1,0 +1,46 @@
+{
+  "pageTitle": "Not specified",
+  "sections": [
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Sujet :",
+          "state": "enabled",
+          "position": "top left"
+        },
+        {
+          "type": "TextField",
+          "label": "Demande de congé",
+          "state": "enabled",
+          "position": "top center"
+        },
+        {
+          "type": "Label",
+          "label": "Message :",
+          "state": "enabled",
+          "position": "middle left"
+        },
+        {
+          "type": "TextField",
+          "label": "Je souhaite poser un congé du 10 au 15 mai. Merci.",
+          "state": "enabled",
+          "position": "middle center"
+        },
+        {
+          "type": "Button",
+          "label": "Envoyer",
+          "state": "enabled",
+          "position": "bottom right"
+        },
+        {
+          "type": "Button",
+          "label": "Annuler",
+          "state": "enabled",
+          "position": "bottom right"
+        }
+      ]
+    }
+  ]
+}

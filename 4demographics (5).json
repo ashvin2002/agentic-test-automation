@@ -1,0 +1,22 @@
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+public class GeneralInputFormSteps {
+
+    private final GeneralInputFormPage generalInputFormPage;
+
+    public GeneralInputFormSteps(GeneralInputFormPage generalInputFormPage) {
+        this.generalInputFormPage = generalInputFormPage;
+    }
+
+    @Given("the user enters {string} into the input field")
+    public void theUserEntersIntoTheInputField(String value) {
+        generalInputFormPage.enterValue(value);
+    }
+
+    @When("the user submits the information")
+    public void theUserSubmitsTheInformation() {
+        generalInputFormPage.submitInformation();
+    }
+}

@@ -1,0 +1,45 @@
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+public class SettingsPageSteps {
+
+    private final SettingsPage settingsPage;
+
+    public SettingsPageSteps(SettingsPage settingsPage) {
+        this.settingsPage = settingsPage;
+    }
+
+    @Given("the user enters username {string} and email {string}")
+    public void theUserEntersUsernameAndEmail(String username, String email) {
+        settingsPage.enterAccountDetails(username, email);
+    }
+
+    @When("the user selects {string} as the preferred language")
+    public void theUserSelectsAsThePreferredLanguage(String language) {
+        settingsPage.selectPreferredLanguage(language);
+    }
+
+    @When("the user configures notifications to {string} and auto-updates to {string}")
+    public void theUserConfiguresNotificationsAndUpdates(String notifications, String autoUpdate) {
+        settingsPage.configureNotificationsAndUpdates(
+            Boolean.parseBoolean(notifications), 
+            Boolean.parseBoolean(autoUpdate)
+        );
+    }
+
+    @When("the user selects the {string} visual theme")
+    public void theUserSelectsTheVisualTheme(String theme) {
+        settingsPage.selectVisualTheme(theme);
+    }
+
+    @Then("the user confirms the settings changes")
+    public void theUserConfirmsTheSettingsChanges() {
+        settingsPage.confirmSettingsChanges();
+    }
+
+    @Then("the user discards the changes")
+    public void theUserDiscardsTheChanges() {
+        settingsPage.discardChanges();
+    }
+}

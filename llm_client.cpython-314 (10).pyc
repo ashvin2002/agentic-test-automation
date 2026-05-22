@@ -1,0 +1,76 @@
+{
+  "pageTitle": "Desktop Application Page",
+  "sections": [
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Sertificate of Compliance",
+          "state": "enabled",
+          "position": "top"
+        },
+        {
+          "type": "Label",
+          "label": "Company Name",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Company Name",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Label",
+          "label": "Certificate Number",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Certificate Number",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Label",
+          "label": "Certificate Issue Date",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Certificate Issue Date",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Label",
+          "label": "Certificate Expiry Date",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Certificate Expiry Date",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Button",
+          "label": "Print",
+          "state": "enabled",
+          "position": "bottom-left"
+        },
+        {
+          "type": "Button",
+          "label": "Close",
+          "state": "enabled",
+          "position": "bottom-left"
+        }
+      ]
+    }
+  ]
+}

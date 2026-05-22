@@ -1,0 +1,229 @@
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent
+ENV_PATH = BASE_DIR / ".env"
+
+load_dotenv(ENV_PATH)
+
+# MODEL = os.getenv("MODEL", "nvidia/nemotron-nano-12b-v2-vl")
+
+groq_key = os.getenv("GROQ_API_KEY")
+
+NEMATRON_END_POINT = os.getenv("NEMATRON_END_POINT")
+GEMMA_END_POINT = os.getenv("GEMMA_END_POINT")
+QWEN_END_POINT = os.getenv("QWEN_END_POINT")
+
+TARGET_MODEL_PROVIDER = os.getenv("TARGET_MODEL_PROVIDER").lower()
+MODEL_NVIDIA = "nvidia/nemotron-nano-12b-v2-vl"
+TARGET_MODEL_NVIDIA = MODEL_NVIDIA  # Change this to switch between models 
+
+
+IMAGE_PATH = Path(os.getenv("IMAGE_PATH", BASE_DIR / "1operatormode.png"))
+# IMAGE_INPUT_DIR = Path(os.getenv("IMAGE_INPUT_DIR", BASE_DIR))
+IMAGE_INPUT_DIR = Path("D:\\Projects\\agentic-test-automation\\images")
+SUPPORTED_IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp")
+OUTPUTS_DIR = BASE_DIR / "outputs"
+UI_STRUCTURE_OUTPUT_DIR = OUTPUTS_DIR / "ui_structure"
+SEMANTIC_OUTPUT_DIR = OUTPUTS_DIR / "semantics"
+POM_OUTPUT_DIR = OUTPUTS_DIR / "pom"
+STEPS_OUTPUT_DIR = OUTPUTS_DIR / "steps"
+
+
+def get_image_paths() -> list[Path]:
+    if os.getenv("IMAGE_PATH"):
+        image_paths = [IMAGE_PATH]
+    else:
+        image_paths = sorted(
+            path for path in IMAGE_INPUT_DIR.iterdir()
+            if path.is_file() and path.suffix.lower() in SUPPORTED_IMAGE_EXTENSIONS
+        )
+
+    if not image_paths:
+        supported_extensions = ", ".join(SUPPORTED_IMAGE_EXTENSIONS)
+        raise RuntimeError(
+            f"No input images found in '{IMAGE_INPUT_DIR}'. Supported extensions: {supported_extensions}."
+        )
+
+    return image_paths
+
+PROMPT_VISION = """
+Input:
+- A screenshot of a desktop application page.
+
+Your task:
+1. Carefully analyze the screenshot visually.
+2. Identify ALL visible UI components.
+3. Extract ONLY what is visually present. Do NOT assume behavior.
+4. Do NOT infer business logic.
+5. Do NOT invent hidden components.
+
+For each UI component, extract:
+- Component type (Button, RadioButton, TextField, ComboBox, Label, Checkbox, Section Header)
+- Visible text label (exactly as displayed)
+- Group/Section name (if visually grouped)
+- Enabled/disabled state (if visually clear)
+- Relative position (top, left, section-based)
+
+
+DO Not generate any implementation details or Explanations.
+Output strictly in JSON format.
+
+Example Output Structure:
+{
+  "pageTitle": "",
+  "sections": [
+    {
+      "sectionName": "",
+      "components": [
+        {
+          "type": "",
+          "label": "",
+          "state": "",
+          "position": ""
+        }
+      ]
+    }
+  ]
+}
+
+Rules:
+- Do not include implementation suggestions.
+- Do not generate automation code.
+- Do not name Java classes.
+- Be objective, literal, and exhaustive.
+"""
+
+PROMPT_SEMANTIC = """
+You are a UI Semantics Interpretation Agent.
+
+Input:
+- JSON describing UI elements extracted from a screenshot.
+
+Your task:
+1. Interpret user intent based on labels and grouping.
+2. Identify what actions a human user can logically perform.
+3. Group components into logical business actions.
+4. Use user-centric language ("select", "enter", "choose", "verify").
+
+Do NOT:
+- Mention Java, Swing, AssertJ, Cucumber, or automation concepts.
+- Generate code.
+
+For each logical action, define:
+- Intent description
+- Involved UI elements
+- Action type (select, enter, click, confirm)
+
+Output strictly in JSON.
+Generate an "intent" field summarizing the overall user goal.
+DO Not generate any implementation details or Explanations.
+
+Example:
+{
+  "intent": "",
+  "actions": [
+    {
+      "intent": "Select resident type",
+      "actionType": "select",
+      "elements": ["Indian Resident", "Non Resident Indian"]
+    }
+  ]
+}
+"""
+
+PROMPT_POM = """
+You are a Page Object Model Code Generation Agent.
+
+Input:
+- UI Semantics JSON (user actions & intents)
+- Framework constraints provided below
+
+Framework Constraints:
+- Java Swing application
+- AssertJ-Swing
+- Page Object Model
+- Use AbstractContainerFixture as reference
+- No assertions inside Page Object
+- Fluent API design
+- Reusable action methods only
+- No test logic
+- No hard-coded waits
+
+Naming Rules:
+- Class name = <PageName>Page
+- Methods represent user actions
+- Methods return Page object when chaining is logical
+- Use meaningful method names
+
+Your task:
+1. Generate a clean Java Page Object class.
+2. Declare component name constants.
+3. Create action methods per intent.
+4. Reference an existing automation utility instead of direct robot usage.
+
+Do NOT:
+- Generate test classes
+- Generate step definitions
+- Include Cucumber annotations
+- Add comments explaining basics
+
+Output ONLY valid Java code.
+No markdown explanation.
+"""
+
+PROMPT_STEPS = """
+You are a Cucumber Step Definition Generation Agent.
+
+Input:
+- Generated Page Object class
+- UI semantic intents
+
+Your task:
+1. Generate Java step definition class.
+2. Map each human-readable step to exactly ONE Page Object method.
+3. Use Given/When/Then appropriately.
+4. Avoid duplication across steps.
+
+Rules:
+- No UI locators
+- No assertions beyond step flow
+- Steps must be reusable and readable
+- Page Object must be the only dependency
+
+Naming:
+- Step class name = <PageName>Steps
+
+Output:
+- Only Java step definition code
+- No feature files
+- No commentary
+"""
+
+PROMPT_CLASSNAME = """
+You are a Java naming expert.
+
+Input:
+- A UI page intent written in natural language.
+
+Your task:
+- Generate a meaningful Java Page Object class name.
+
+Rules:
+- Use PascalCase
+- Alphabetic characters only
+- No spaces
+- No explanations
+- No code
+- No suffix other than 'Page'
+- Output ONLY the class name
+
+Examples:
+Intent: "Configure Operator Mode"
+Output: ConfigureOperatorModePage
+
+Intent: "Manage user access"
+Output: ManageUserAccessPage
+"""

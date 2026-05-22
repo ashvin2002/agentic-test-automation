@@ -1,0 +1,51 @@
+public class AdultResidentEnrolmentPage extends AbstractContainerFixture {
+
+    private static final String ENTER_RESIDENT_NAME = "Enter resident name";
+    private static final String GENDER_SELECT = "Gender*";
+    private static final String CONFIRM_GENDER_SELECT = "Confirm Gender*";
+    private static final String AGE_DOB_FIELD = "Age/DOB*";
+    private static final String CONFIRM_AGE_DOB_FIELD = "Confirm Age/DOB*";
+    private static final String OVERRIDE_CAPITALIZATION = "Override Capitalization";
+    private static final String APPOINTMENT_ID_FIELD = "Appointment ID";
+    private static final String SUBMIT_BUTTON = "Appointment details";
+
+    public AdultResidentEnrolmentPage enterResidentName(String name) {
+        get(ENTER_RESIDENT_NAME).type(name);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage selectGender(String gender) {
+        get(GENDER_SELECT).select(gender);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage confirmGender(String gender) {
+        get(CONFIRM_GENDER_SELECT).select(gender);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage enterAgeOrDateOfBirth(String dob) {
+        get(AGE_DOB_FIELD).type(dob);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage confirmAgeOrDateOfBirth(String dob) {
+        get(CONFIRM_AGE_DOB_FIELD).type(dob);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage overrideCapitalization() {
+        get(OVERRIDE_CAPITALIZATION).click();
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage enterAppointmentId(String appointmentId) {
+        get(APPOINTMENT_ID_FIELD).type(appointmentId);
+        return this;
+    }
+
+    public AdultResidentEnrolmentPage submitBasicDetails() {
+        get(SUBMIT_BUTTON).click();
+        return this;
+    }
+}

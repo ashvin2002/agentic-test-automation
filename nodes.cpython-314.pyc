@@ -1,0 +1,63 @@
+{
+  "pageTitle": "Application Page",
+  "sections": [
+    {
+      "sectionName": "Top Navigation/Header",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Application Header",
+          "state": "enabled",
+          "position": "top"
+        }
+      ]
+    },
+    {
+      "sectionName": "Main Content",
+      "components": [
+        {
+          "type": "Label",
+          "label": "Username",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Enter Username",
+          "state": "enabled",
+          "position": "center"
+        },
+        {
+          "type": "Label",
+          "label": "Password",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "TextField",
+          "label": "Enter Password",
+          "state": "enabled",
+          "position": "center"
+        },
+        {
+          "type": "Checkbox",
+          "label": "Remember Me",
+          "state": "enabled",
+          "position": "left"
+        },
+        {
+          "type": "Button",
+          "label": "Login",
+          "state": "enabled",
+          "position": "bottom-center"
+        },
+        {
+          "type": "Button",
+          "label": "Forgot Password?",
+          "state": "enabled",
+          "position": "bottom-right"
+        }
+      ]
+    }
+  ]
+}

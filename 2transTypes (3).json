@@ -1,0 +1,37 @@
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+public class ApplicationFormPageSteps {
+
+    private final ApplicationFormPage applicationFormPage;
+
+    public ApplicationFormPageSteps(ApplicationFormPage applicationFormPage) {
+        this.applicationFormPage = applicationFormPage;
+    }
+
+    @Given("the user enters first name {string}, last name {string}, and email {string}")
+    public void theUserEntersPersonalDetails(String firstName, String lastName, String email) {
+        applicationFormPage.enterPersonalDetails(firstName, lastName, email);
+    }
+
+    @When("the user selects {string} as the country")
+    public void theUserSelectsCountry(String country) {
+        applicationFormPage.selectCountry(country);
+    }
+
+    @When("the user selects {string} as the gender")
+    public void theUserSelectsGender(String gender) {
+        applicationFormPage.selectGender(gender);
+    }
+
+    @When("the user agrees to the terms and conditions")
+    public void theUserAgreesToTerms() {
+        applicationFormPage.agreeToTerms();
+    }
+
+    @Then("the user submits the application")
+    public void theUserSubmitsTheApplication() {
+        applicationFormPage.submitApplication();
+    }
+}

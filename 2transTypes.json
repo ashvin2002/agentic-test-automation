@@ -1,0 +1,28 @@
+import org.assertj.swing.core.AbstractContainerFixture;
+import org.assertj.swing.core.BasicFixture;
+import org.assertj.swing.fixture.JButtonFixture;
+import org.assertj.swing.fixture.JTextFieldFixture;
+
+public class GeneralInputFormPage {
+
+    private final AbstractContainerFixture<javax.swing.JPanel> panel;
+    
+    private static final String INPUT_FIELD_NAME = "Input Field";
+    private static final String SUBMIT_BUTTON_NAME = "Submit";
+
+    public GeneralInputFormPage(AbstractContainerFixture<javax.swing.JPanel> panel) {
+        this.panel = panel;
+    }
+
+    public GeneralInputFormPage enterValue(String value) {
+        JTextFieldFixture inputField = panel.textBox(INPUT_FIELD_NAME);
+        inputField.setText(value);
+        return this;
+    }
+
+    public GeneralInputFormPage submitInformation() {
+        JButtonFixture submitButton = panel.button(SUBMIT_BUTTON_NAME);
+        submitButton.click();
+        return this;
+    }
+}

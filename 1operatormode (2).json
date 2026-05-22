@@ -1,0 +1,57 @@
+import io.cucumber.java.en.Given;
+import io.cucumber.java.en.When;
+import io.cucumber.java.en.Then;
+
+public class ProductOrderPageSteps {
+
+    private final ProductOrderPage productOrderPage;
+
+    public ProductOrderPageSteps(ProductOrderPage productOrderPage) {
+        this.productOrderPage = productOrderPage;
+    }
+
+    @Given("the customer enters personal details {string} and {string}")
+    public void theCustomerEntersPersonalDetails(String firstName, String lastName) {
+        productOrderPage.enterCustomerPersonalDetails(firstName, lastName);
+    }
+
+    @Given("the customer provides shipping address {string}, {string}, {string}, and {string}")
+    public void theCustomerProvidesShippingAddress(String address, String city, String state, String zipCode) {
+        productOrderPage.enterShippingAddress(address, city, state, zipCode);
+    }
+
+    @When("the customer sets order logistics to {string} and {string}")
+    public void theCustomerSetsOrderLogistics(String date, String shippingMethod) {
+        productOrderPage.setOrderLogistics(date, shippingMethod);
+    }
+
+    @When("the customer selects the payment method {string}")
+    public void theCustomerSelectsThePaymentMethod(String paymentMethod) {
+        productOrderPage.selectPaymentMethod(paymentMethod);
+    }
+
+    @When("the customer adds an item to the order")
+    public void theCustomerAddsAnItemToTheOrder() {
+        productOrderPage.addItem();
+    }
+
+    @When("the customer removes an item from the order")
+    public void theCustomerRemovesAnItemFromTheOrder() {
+        productOrderPage.removeItem();
+    }
+
+    @When("the customer submits the order")
+    public void theCustomerSubmitsTheOrder() {
+        productOrderPage.submitOrder();
+    }
+
+    @When("the customer cancels the order")
+    public void theCustomerCancelsTheOrder() {
+        productOrderPage.cancelOrder();
+    }
+
+    @When("the customer clicks on the {string} menu")
+    public void theCustomerClicksOnTheMenu(String menuName) {
+        productOrderPage.clickMenu(menuName);
+    }
+}
